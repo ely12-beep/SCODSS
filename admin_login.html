@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Panel</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      display: flex;
+      height: 100vh;
+      overflow: hidden;
+      background: #a8e063;
+    }
+
+    .sidebar {
+      width: 250px;
+      background: #f4f7f2;
+      color: #333;
+      transition: width 0.3s;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      border-right: 1px solid #ccc;
+      z-index: 2;
+      overflow: hidden;
+    }
+
+    .sidebar.collapsed {
+      width: 70px;
+    }
+
+    .sidebar .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 15px;
+      font-size: 16px;
+      font-weight: bold;
+      color: #2c3e50;
+      white-space: nowrap;
+    }
+
+    .sidebar .logo img {
+      width: 40px;
+      height: 40px;
+      flex-shrink: 0;
+    }
+
+    .sidebar.collapsed .logo span,
+    .sidebar.collapsed h3,
+    .sidebar.collapsed ul li span {
+      display: none;
+    }
+
+    .sidebar h3 {
+      margin: 10px 20px;
+      font-size: 14px;
+      text-transform: uppercase;
+      color: #555;
+    }
+
+    .sidebar ul {
+      list-style: none;
+      flex-grow: 1;
+    }
+
+    .sidebar ul li {
+      padding: 12px 20px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 14px;
+      color: #333;
+      border-radius: 6px;
+      margin: 4px 8px;
+      white-space: nowrap;
+      transition: background 0.2s;
+    }
+
+    .sidebar ul li.active {
+      background: #a8e063;
+      color: #fff;
+      font-weight: bold;
+    }
+
+    .sidebar ul li:hover {
+      background: #dcefd6;
+    }
+
+    .sidebar ul li a {
+      text-decoration: none;
+      color: inherit;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      width: 100%;
+    }
+
+    .toggle-btn {
+      position: absolute;
+      top: 15px;
+      right: -15px;
+      background: #2c3e50;
+      border-radius: 50%;
+      width: 30px;
+      height: 30px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      border: 2px solid #fff;
+      color: #fff;
+      font-size: 18px;
+      transition: transform 0.3s;
+      z-index: 3;
+    }
+
+    .sidebar.collapsed .toggle-btn {
+      transform: rotate(180deg);
+    }
+
+    .content {
+      flex-grow: 1;
+      padding: 20px;
+      background: url("image/background.png") no-repeat center center;
+      background-size: cover;
+      position: relative;
+    }
+
+    .content::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(255, 255, 255, 0.05);
+      backdrop-filter: blur(2px);
+      z-index: 1;
+    }
+
+    .content h1,
+    .content p,
+    .stats {
+      position: relative;
+      z-index: 2;
+    }
+
+    .content h1 {
+      display: flex;
+      align-items: center;
+      font-size: 28px;
+      color: #2c3e50;
+    }
+
+    .content p {
+      color: #555;
+      margin-bottom: 20px;
+    }
+
+    .stats {
+      display: flex;
+      gap: 15px;
+      margin-top: 20px;
+    }
+
+    .stat-box {
+      flex: 1;
+      background: #f4f4f4;
+      border-radius: 10px;
+      padding: 15px;
+      text-align: center;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    }
+
+    .stat-box span {
+      display: block;
+      font-size: 22px;
+      font-weight: bold;
+      margin-top: 5px;
+    }
+
+    .total { color: #333; }
+    .pending { color: #e67e22; }
+    .approved { color: #27ae60; }
+    .rejected { color: #c0392b; }
+  </style>
+</head>
+<body>
+  <div class="sidebar" id="sidebar">
+    <div class="toggle-btn" id="toggleBtn">➜</div>
+    <div class="logo">
+      <img src="image/logo.png" alt="logo">
+      <span>Senior Citizens<br><small>Online Document Submission</small></span>
+    </div>
+    <h3>Navigation</h3>
+    <ul>
+      <li class="active"><a href="admin_login.html">🏠 <span>Home</span></a></li>
+      <li><a href="all_submission.html">📄 <span>Submissions</span></a></li>
+      <li><a href="track_status.html">🔍 <span>Track Status</span></a></li>
+      <li><a href="settings.html">⚙️ <span>Settings</span></a></li>
+      <li><a href="logout.html">🚪 <span>Log Out</span></a></li>
+    </ul>
+  </div>
+
+  <div class="content">
+    <h1>🛡️ Admin Panel</h1>
+    <p>Review and manage senior citizen document submissions</p>
+
+    <div class="stats">
+      <div class="stat-box total">
+        👥 Total Submissions
+        <span>5</span>
+      </div>
+      <div class="stat-box pending">
+        ⏳ Pending Review
+        <span>3</span>
+      </div>
+      <div class="stat-box approved">
+        ✅ Approved
+        <span>2</span>
+      </div>
+      <div class="stat-box rejected">
+        ❌ Rejected
+        <span>0</span>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const sidebar = document.getElementById("sidebar");
+    const toggleBtn = document.getElementById("toggleBtn");
+
+    toggleBtn.addEventListener("click", () => {
+      sidebar.classList.toggle("collapsed");
+    });
+  </script>
+</body>
+</html>

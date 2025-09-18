@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>All Submissions - SCODSS</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      display: flex;
+      height: 100vh;
+      overflow: hidden;
+      background: #a8e063;
+    }
+
+    .sidebar {
+      width: 250px;
+      background: #f4f7f2;
+      color: #333;
+      transition: width 0.3s;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      border-right: 1px solid #ccc;
+      z-index: 2;
+      overflow: hidden;
+    }
+
+    .sidebar.collapsed {
+      width: 70px;
+    }
+
+    .sidebar .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 15px;
+      font-size: 16px;
+      font-weight: bold;
+      color: #2c3e50;
+      white-space: nowrap;
+    }
+
+    .sidebar .logo img {
+      width: 40px;
+      height: 40px;
+      flex-shrink: 0;
+    }
+
+    .sidebar.collapsed .logo span,
+    .sidebar.collapsed h3,
+    .sidebar.collapsed ul li span {
+      display: none;
+    }
+
+    .sidebar h3 {
+      margin: 10px 20px;
+      font-size: 14px;
+      text-transform: uppercase;
+      color: #555;
+    }
+
+    .sidebar ul {
+      list-style: none;
+      flex-grow: 1;
+    }
+
+    .sidebar ul li {
+      padding: 12px 20px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 14px;
+      color: #333;
+      border-radius: 6px;
+      margin: 4px 8px;
+      white-space: nowrap;
+      transition: background 0.2s;
+    }
+
+    .sidebar ul li.active {
+      background: #a8e063;
+      color: #fff;
+      font-weight: bold;
+    }
+
+    .sidebar ul li:hover {
+      background: #dcefd6;
+    }
+
+    .sidebar ul li a {
+      text-decoration: none;
+      color: inherit;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      width: 100%;
+    }
+
+    .toggle-btn {
+      position: absolute;
+      top: 15px;
+      right: -15px;
+      background: #2c3e50;
+      border-radius: 50%;
+      width: 30px;
+      height: 30px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      border: 2px solid #fff;
+      color: #fff;
+      font-size: 18px;
+      transition: transform 0.3s;
+      z-index: 3;
+    }
+
+    .sidebar.collapsed .toggle-btn {
+      transform: rotate(180deg);
+    }
+
+    .content {
+      flex-grow: 1;
+      padding: 25px;
+      background: url("image/background.png") no-repeat center center;
+      background-size: cover;
+      position: relative;
+      overflow-y: auto;
+    }
+
+    .content::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(255, 255, 255, 0.05);
+      backdrop-filter: blur(2px);
+      z-index: 1;
+    }
+
+    .content > * {
+      position: relative;
+      z-index: 2;
+    }
+
+    .content-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+    }
+
+    .content-header h1 {
+      font-size: 28px;
+      font-weight: bold;
+      color: #2c3e50;
+    }
+
+    .filter {
+      padding: 8px 12px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      font-size: 14px;
+      background: #fff;
+      color: #555;
+    }
+
+    .submission-card {
+      background: #fff;
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 14px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      transition: transform 0.2s;
+    }
+
+    .submission-card:hover {
+      transform: translateY(-2px);
+    }
+
+    .submission-info {
+      flex: 1;
+    }
+
+    .submission-info h2 {
+      font-size: 18px;
+      font-weight: bold;
+      margin-bottom: 4px;
+      color: #2c3e50;
+    }
+
+    .submission-info p {
+      font-size: 14px;
+      color: #555;
+      margin: 2px 0;
+    }
+
+    .submission-meta {
+      font-size: 13px;
+      color: #444;
+      display: flex;
+      gap: 15px;
+      margin-top: 4px;
+      flex-wrap: wrap;
+    }
+
+    .status {
+      font-size: 12px;
+      padding: 4px 8px;
+      border-radius: 6px;
+      font-weight: bold;
+      margin-bottom: 6px;
+      display: inline-block;
+    }
+
+    .status.pending { background: #fdf3d4; color: #e67e22; }
+    .status.approved { background: #dcefd6; color: #27ae60; }
+    .status.rejected { background: #fcebeb; color: #c0392b; }
+    .status.incomplete { background: #fcf1d5; color: #d35400; }
+    .status.under-review { background: #f0f8ff; color: #3498db; }
+
+    .review-btn {
+      padding: 8px 16px;
+      border: none;
+      border-radius: 6px;
+      background: #a8e063;
+      color: #fff;
+      cursor: pointer;
+      font-size: 14px;
+      font-weight: bold;
+      transition: background 0.2s;
+    }
+
+    .review-btn:hover {
+      background: #90c75d;
+    }
+
+    .right-actions {
+      text-align: right;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+    }
+
+    .review-panel {
+      position: fixed;
+      top: 0;
+      right: -500px;
+      width: 420px;
+      height: 100%;
+      background: #f7fdf7;
+      border-left: 1px solid #ccc;
+      box-shadow: -3px 0 6px rgba(0,0,0,0.1);
+      transition: right 0.3s ease;
+      overflow-y: auto;
+      padding: 20px;
+      z-index: 5;
+    }
+
+    .review-panel.active {
+      right: 0;
+    }
+
+    .review-panel h2 {
+      margin-bottom: 15px;
+      color: #2c3e50;
+      font-size: 22px;
+    }
+
+    .personal-info {
+      background: #eef7ee;
+      padding: 15px;
+      border-radius: 8px;
+      margin-bottom: 15px;
+    }
+
+    .personal-info p {
+      margin: 6px 0;
+      font-size: 14px;
+      color: #333;
+    }
+
+    .documents {
+      margin-top: 20px;
+    }
+
+    .documents h3 {
+      font-size: 16px;
+      color: #2c3e50;
+      margin-bottom: 10px;
+    }
+
+    .doc-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #fff;
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      padding: 12px;
+      margin-bottom: 10px;
+    }
+
+    .doc-info {
+      font-size: 13px;
+      color: #333;
+    }
+
+    .doc-title {
+      font-weight: bold;
+      font-size: 14px;
+      margin-bottom: 3px;
+    }
+
+    .doc-actions {
+      display: flex;
+      gap: 6px;
+    }
+
+    .status-btn, .view-btn {
+      padding: 6px 10px;
+      font-size: 12px;
+      border-radius: 4px;
+      border: none;
+      cursor: pointer;
+    }
+
+    .status-btn {
+      background: #eee;
+      color: #555;
+    }
+
+    .view-btn {
+      background: #27ae60;
+      color: white;
+    }
+
+    .footer-controls {
+      margin-top: 25px;
+    }
+
+    .footer-controls .form-group {
+      margin-bottom: 15px;
+    }
+
+    .footer-controls label {
+      font-size: 14px;
+      color: #333;
+      font-weight: bold;
+      display: block;
+      margin-bottom: 5px;
+    }
+
+    .footer-controls select,
+    .footer-controls textarea {
+      width: 100%;
+      padding: 10px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      font-size: 14px;
+      resize: vertical;
+    }
+
+    .update-btn {
+      width: 100%;
+      margin-top: 15px;
+      padding: 12px;
+      background: #2c3e50;
+      border: none;
+      border-radius: 6px;
+      color: white;
+      font-size: 15px;
+      cursor: pointer;
+      font-weight: bold;
+      transition: background 0.2s;
+    }
+
+    .update-btn:hover {
+      background: #34495e;
+    }
+
+    .close-panel {
+      background: transparent;
+      border: none;
+      font-size: 20px;
+      cursor: pointer;
+      float: right;
+      color: #999;
+    }
+  </style>
+</head>
+<body>
+  <div class="sidebar" id="sidebar">
+    <div class="toggle-btn" id="toggleBtn">➜</div>
+    <div class="logo">
+      <img src="image/logo.png" alt="logo">
+      <span>Senior Citizens<br><small>Online Document Submission</small></span>
+    </div>
+    <h3>Navigation</h3>
+    <ul>
+      <li><a href="admin_login.html">🏠 <span>Home</span></a></li>
+      <li class="active"><a href="all_submission.html">📄 <span>Submissions</span></a></li>
+      <li><a href="track_status.html">🔍 <span>Track Status</span></a></li>
+      <li><a href="settings.html">⚙️ <span>Settings</span></a></li>
+      <li><a href="logout.html">🚪 <span>Log Out</span></a></li>
+    </ul>
+  </div>
+
+  <div class="content">
+    <div class="content-header">
+      <h1>📄 All Submissions</h1>
+      <select class="filter">
+        <option>All Status</option>
+        <option>Pending</option>
+        <option>Approved</option>
+        <option>Rejected</option>
+      </select>
+    </div>
+
+    <div class="submission-card">
+      <div class="submission-info">
+        <h2>Juan Dela Cruz</h2>
+        <p>Age: 76</p>
+        <div class="submission-meta">
+          <span>📅 July 07, 1949</span>
+          <span>📄 5 Documents</span>
+          <span>👤 ID: SCD01-09062025</span>
+        </div>
+      </div>
+      <div class="right-actions">
+        <span class="status pending">Pending</span>
+        <button class="review-btn">Review</button>
+      </div>
+    </div>
+
+    <div class="submission-card">
+      <div class="submission-info">
+        <h2>Maria Jacinto</h2>
+        <p>Age: 81</p>
+        <div class="submission-meta">
+          <span>📅 July 07, 1944</span>
+          <span>📄 5 Documents</span>
+          <span>👤 ID: SCD02-09062025</span>
+        </div>
+      </div>
+      <div class="right-actions">
+        <span class="status pending">Pending</span>
+        <button class="review-btn">Review</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="review-panel" id="reviewPanel">
+    <button class="close-panel" id="closePanel">✖</button>
+    <h2>Review Submission</h2>
+    <div class="personal-info">
+      <p><strong>Name:</strong> Juan Dela Cruz</p>
+      <p><strong>Age:</strong> 70</p>
+      <p><strong>Contact Number:</strong> 09783337801</p>
+      <p><strong>Address:</strong> Capoocan</p>
+      <p><strong>Submitted:</strong> September 06, 2023, At 3:15 AM</p>
+    </div>
+
+    <div class="documents">
+      <h3>Documents (5)</h3>
+      <div class="doc-item">
+        <div class="doc-info">
+          <div class="doc-title">Senior Citizen ID</div>
+          <div>Screenshot.png - 0.02 MB</div>
+        </div>
+        <div class="doc-actions">
+          <button class="status-btn">Pending</button>
+          <button class="view-btn">View</button>
+        </div>
+      </div>
+      <div class="doc-item">
+        <div class="doc-info">
+          <div class="doc-title">Valid Government ID</div>
+          <div>Screenshot.png - 0.02 MB</div>
+        </div>
+        <div class="doc-actions">
+          <button class="status-btn">Pending</button>
+          <button class="view-btn">View</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-controls">
+      <div class="form-group">
+        <label>Update Status</label>
+        <select>
+          <option>Pending Review</option>
+          <option>Under Review</option>
+          <option>Approved</option>
+          <option>Incomplete</option>
+          <option>Rejected</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label>Admin Notes</label>
+        <textarea rows="3"></textarea>
+      </div>
+
+      <button class="update-btn">Update Submission</button>
+    </div>
+  </div>
+
+  <script>
+    const sidebar = document.getElementById("sidebar");
+    const toggleBtn = document.getElementById("toggleBtn");
+    const reviewBtns = document.querySelectorAll(".review-btn");
+    const reviewPanel = document.getElementById("reviewPanel");
+    const closePanel = document.getElementById("closePanel");
+
+    toggleBtn.addEventListener("click", () => {
+      sidebar.classList.toggle("collapsed");
+    });
+
+    reviewBtns.forEach(btn => {
+      btn.addEventListener("click", () => {
+        reviewPanel.classList.add("active");
+      });
+    });
+
+    closePanel.addEventListener("click", () => {
+      reviewPanel.classList.remove("active");
+    });
+  </script>
+</body>
+</html>

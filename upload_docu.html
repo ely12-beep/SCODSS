@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Upload Your Documents - SCODSS</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      background: url("image/background.png") no-repeat center center fixed;
+      background-size: cover;
+      position: relative;
+      min-height: 100vh;
+      color: #222;
+    }
+
+    body::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+    }
+
+    /* Header */
+    header {
+      background: #f9f9f9;
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      border-bottom: 1px solid #ddd;
+    }
+
+    header img {
+      height: 45px;
+    }
+
+    header h2 {
+      font-size: 15px;
+      font-weight: normal;
+      color: #444;
+    }
+
+    /* Title Section */
+    .title-section {
+      text-align: center;
+      margin: 35px auto 25px auto;
+    }
+
+    .title-section h1 {
+      font-size: 36px;
+      font-weight: bold;
+      margin-bottom: 8px;
+    }
+
+    .title-section p {
+      font-size: 15px;
+      color: #444;
+    }
+
+    /* Progress Steps (icons row) */
+    .steps {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 40px;
+      margin: 20px auto 30px auto;
+    }
+
+    .steps span {
+      font-size: 28px;
+      color: #999;
+    }
+
+    .steps .active {
+      color: #4CAF50;
+    }
+
+    /* Form Container */
+    .form-container {
+      width: 850px;
+      max-width: 95%;
+      margin: 0 auto 50px auto;
+      background: #d4f2d4;
+      border-radius: 20px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+      overflow: hidden;
+      padding: 20px 25px 30px 25px;
+    }
+
+    .form-header {
+      background: #7fd48c;
+      text-align: center;
+      padding: 14px;
+      font-weight: bold;
+      font-size: 17px;
+      border-radius: 14px 14px 0 0;
+    }
+
+    .form-header small {
+      display: block;
+      margin-top: 4px;
+      font-weight: normal;
+      font-size: 13px;
+    }
+
+    /* File Inputs */
+    .file-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: #f9f9f9;
+      border: 1px solid #bbb;
+      border-radius: 10px;
+      padding: 12px 16px;
+      margin: 14px 0;
+    }
+
+    .file-label {
+      font-size: 14px;
+      font-weight: bold;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .required {
+      background: #d9534f;
+      color: #fff;
+      font-size: 12px;
+      padding: 2px 8px;
+      border-radius: 8px;
+    }
+
+    .file-row input[type="file"] {
+      display: none;
+    }
+
+    .file-row label {
+      background: #fff;
+      border: 1px solid #bbb;
+      padding: 8px 14px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 14px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .file-row label:hover {
+      background: #f1f1f1;
+    }
+
+    /* Notes */
+    .notes {
+      font-size: 13px;
+      margin: 20px 10px;
+      color: #333;
+    }
+
+    .notes ul {
+      margin-top: 6px;
+      padding-left: 18px;
+    }
+
+    .notes ul li {
+      margin-bottom: 6px;
+    }
+
+    /* Footer */
+    .form-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 25px;
+    }
+
+    .form-footer a {
+      text-decoration: none;
+      color: #444;
+      font-size: 14px;
+    }
+
+    .form-footer button {
+      background: #4CAF50;
+      border: none;
+      padding: 12px 20px;
+      border-radius: 8px;
+      color: #fff;
+      font-size: 15px;
+      font-weight: bold;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .form-footer button:hover {
+      background: #3d8b41;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <img src="image/logo.png" alt="Senior Citizens Logo">
+    <h2>Online Document Submission System</h2>
+  </header>
+
+  <!-- Title -->
+  <div class="title-section">
+    <h1>Submit Your Documents</h1>
+    <p>Submit your required documents easily and safely. We’re here to help make<br>government services accessible to everyone</p>
+  </div>
+
+  <!-- Steps -->
+  <div class="steps">
+    <span class="active">👤</span>
+    <span class="active">⬆️</span>
+    <span>✔️</span>
+  </div>
+
+  <!-- Form -->
+  <div class="form-container">
+    <div class="form-header">
+      ⬆️ Upload Your Documents
+      <small>Please upload the required documents. Accepted formats: PDF, JPG, PNG</small>
+    </div>
+
+    <form action="view_submission.html" method="post" enctype="multipart/form-data">
+      
+      <div class="file-row">
+        <div class="file-label">Senior Citizen ID <span class="required">Required</span></div>
+        <label for="scid">⬆ Choose File</label>
+        <input type="file" id="scid" name="scid" required>
+      </div>
+
+      <div class="file-row">
+        <div class="file-label">Valid Government ID <span class="required">Required</span></div>
+        <label for="govid">⬆ Choose File</label>
+        <input type="file" id="govid" name="govid" required>
+      </div>
+
+      <div class="file-row">
+        <div class="file-label">Barangay Certificate</div>
+        <label for="barangay">⬆ Choose File</label>
+        <input type="file" id="barangay" name="barangay">
+      </div>
+
+      <div class="file-row">
+        <div class="file-label">Medical Certificate</div>
+        <label for="medical">⬆ Choose File</label>
+        <input type="file" id="medical" name="medical">
+      </div>
+
+      <div class="file-row">
+        <div class="file-label">Birth Certificate</div>
+        <label for="birth">⬆ Choose File</label>
+        <input type="file" id="birth" name="birth">
+      </div>
+
+      <!-- Notes -->
+      <div class="notes">
+        <strong>Important Notes:</strong>
+        <ul>
+          <li>Ensure documents are clear and readable</li>
+          <li>File size should not exceed 10MB per document</li>
+          <li>Documents marked as "Required" must be uploaded</li>
+          <li>You can upload multiple files for each document type</li>
+        </ul>
+      </div>
+
+      <!-- Footer -->
+      <div class="form-footer">
+        <a href="submit_docu.html">← Back to Personal Info</a>
+        <a href="submission.html">Submit Documents </a>
+      </div>
+    </form>
+  </div>
+
+</body>
+</html>

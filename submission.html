@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Submission Success - SCODSS</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      background: url("image/background.png") no-repeat center center fixed;
+      background-size: cover;
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Header */
+    header {
+      background: transparent;
+      padding: 15px 25px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    header img {
+      height: 45px;
+    }
+
+    header h2 {
+      font-size: 15px;
+      font-weight: normal;
+      color: #444;
+    }
+
+    /* Title Section */
+    .title-section {
+      text-align: center;
+      margin: 20px auto 30px auto;
+    }
+
+    .title-section h1 {
+      font-size: 32px;
+      font-weight: bold;
+      margin-bottom: 8px;
+    }
+
+    .title-section p {
+      font-size: 15px;
+      color: #444;
+    }
+
+    /* Success Box */
+    .success-box {
+      max-width: 700px;
+      margin: auto;
+      background: #bdf5bd;
+      border-radius: 20px;
+      padding: 40px 30px;
+      text-align: center;
+      box-shadow: 0 6px 12px rgba(0,0,0,0.2);
+      position: relative;
+    }
+
+    .success-box h2 {
+      font-size: 28px;
+      font-weight: bold;
+      margin-top: 10px;
+      margin-bottom: 12px;
+    }
+
+    .success-box p {
+      font-size: 15px;
+      margin-bottom: 18px;
+      color: #333;
+    }
+
+    .success-id {
+      font-weight: bold;
+      font-size: 20px;
+      margin: 15px 0;
+    }
+
+    .note {
+      background: #f0f0f0;
+      padding: 10px;
+      border-radius: 8px;
+      font-size: 13px;
+      color: #555;
+      margin-bottom: 20px;
+    }
+
+    .view-btn {
+      background: #2e7d32;
+      color: #fff;
+      padding: 12px 24px;
+      border: none;
+      border-radius: 8px;
+      font-size: 15px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    .view-btn:hover {
+      background: #1b5e20;
+    }
+
+    /* Overlay for modal */
+    .overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.5);
+      backdrop-filter: blur(3px);
+      justify-content: center;
+      align-items: center;
+      z-index: 1000;
+    }
+
+    /* Modal box */
+    .modal {
+      background: #fff;
+      width: 500px;
+      max-width: 95%;
+      border-radius: 12px;
+      padding: 20px;
+      box-shadow: 0 6px 16px rgba(0,0,0,0.3);
+      position: relative;
+      animation: fadeIn 0.3s ease;
+    }
+
+    .modal h3 {
+      font-size: 16px;
+      margin-bottom: 12px;
+    }
+
+    .modal .close-btn {
+      position: absolute;
+      top: 12px;
+      right: 16px;
+      font-size: 18px;
+      cursor: pointer;
+      font-weight: bold;
+      color: #666;
+    }
+
+    .modal .close-btn:hover {
+      color: #000;
+    }
+
+    .status {
+      font-weight: bold;
+      color: #b71c1c;
+      background: #ffcdd2;
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-size: 13px;
+    }
+
+    .info {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin: 6px 0;
+      font-size: 14px;
+      color: #333;
+    }
+
+    .section-title {
+      font-weight: bold;
+      margin: 14px 0 8px;
+      font-size: 15px;
+    }
+
+    .doc-box {
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      padding: 10px;
+      margin-bottom: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #fafafa;
+    }
+
+    .doc-info {
+      font-size: 13px;
+      color: #333;
+    }
+
+    .doc-actions {
+      display: flex;
+      gap: 5px;
+    }
+
+    .doc-actions button {
+      border: 1px solid #888;
+      background: #fff;
+      padding: 3px 8px;
+      border-radius: 6px;
+      font-size: 12px;
+      cursor: pointer;
+    }
+
+    .doc-actions button:hover {
+      background: #eee;
+    }
+
+    @keyframes fadeIn {
+      from {opacity: 0; transform: translateY(-10px);}
+      to {opacity: 1; transform: translateY(0);}
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <img src="image/logo.png" alt="SCODSS Logo">
+    <h2>Online Document Submission System</h2>
+  </header>
+
+  <!-- Title -->
+  <div class="title-section">
+    <h1>Submit Your Documents</h1>
+    <p>Submit your required documents easily and safely. We’re here to help make<br>government services accessible to everyone</p>
+  </div>
+
+  <!-- Success Message -->
+  <div class="success-box">
+    <div style="font-size: 48px; color: #2e7d32;">✔</div>
+    <h2>Submission Successful!</h2>
+    <p>Your documents have been submitted successfully. You will receive SMS updates on your application status.</p>
+    <div class="success-id">
+      Submission ID: <br>
+      <span style="color:#000;">SCD01-09062025</span>
+    </div>
+    <div class="note">
+      Important: Please save your Submission ID <strong>(SCD01-09062025)</strong> for future reference.
+    </div>
+    <button class="view-btn" onclick="openModal()">View My Submission</button>
+  </div>
+
+  <!-- Modal Overlay -->
+  <div class="overlay" id="submissionModal">
+    <div class="modal">
+      <span class="close-btn" onclick="closeModal()">×</span>
+      <h3>Submission Details <br>ID: <strong>SCD01-09062025</strong></h3>
+      <div class="info"><strong>Juan Dela Cruz</strong></div>
+      <div class="info">📅 July 07, 1949</div>
+      <div class="info">📞 09783337861</div>
+      <div class="info">📍 Capoocan, Calbayog City, Samar</div>
+
+      <div class="section-title">Submission Status:</div>
+      <div class="status">Pending Review</div>
+      <p style="font-size:12px; margin:5px 0; color:#555;">Submitted: September 6, 2025 at 3:12 AM</p>
+
+      <div class="section-title">Uploaded Documents</div>
+
+      <div class="doc-box">
+        <div class="doc-info">
+          <strong>Senior Citizen ID</strong><br>
+          Screenshot_2023-12-09.png (0.02 MB)
+        </div>
+        <div class="doc-actions">
+          <button>Pending</button>
+          <button>View</button>
+        </div>
+      </div>
+
+      <div class="doc-box">
+        <div class="doc-info">
+          <strong>Valid Government ID</strong><br>
+          Screenshot_2023-12-10.png (0.02 MB)
+        </div>
+        <div class="doc-actions">
+          <button>Pending</button>
+          <button>View</button>
+        </div>
+      </div>
+
+      <div class="doc-box">
+        <div class="doc-info">
+          <strong>Barangay Certificate</strong><br>
+          Screenshot_2023-12-09.png (0.02 MB)
+        </div>
+        <div class="doc-actions">
+          <button>Pending</button>
+          <button>View</button>
+        </div>
+      </div>
+
+      <div class="doc-box">
+        <div class="doc-info">
+          <strong>Medical Certificate</strong><br>
+          Screenshot_2023-12-10.png (0.02 MB)
+        </div>
+        <div class="doc-actions">
+          <button>Pending</button>
+          <button>View</button>
+        </div>
+      </div>
+
+      <div class="doc-box">
+        <div class="doc-info">
+          <strong>Birth Certificate</strong><br>
+          Screenshot_2023-12-09.png (0.02 MB)
+        </div>
+        <div class="doc-actions">
+          <button>Pending</button>
+          <button>View</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function openModal() {
+      document.getElementById("submissionModal").style.display = "flex";
+    }
+    function closeModal() {
+      document.getElementById("submissionModal").style.display = "none";
+    }
+  </script>
+
+</body>
+</html>

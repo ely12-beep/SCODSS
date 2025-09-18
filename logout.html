@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Log Out - SCODSS</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; font-family: Arial, sans-serif; }
+
+    body {
+      display: flex;
+      height: 100vh;
+      overflow: hidden;
+      background: #a8e063;
+    }
+
+    /* Sidebar */
+    .sidebar {
+      width: 250px;
+      background: #f4f7f2;
+      color: #333;
+      transition: width 0.3s;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      border-right: 1px solid #ccc;
+      z-index: 2;
+      overflow: hidden;
+    }
+    .sidebar.collapsed { width: 70px; }
+    .sidebar .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 15px;
+      font-size: 16px;
+      font-weight: bold;
+      color: #2c3e50;
+      white-space: nowrap;
+    }
+    .sidebar .logo img {
+      width: 40px; height: 40px; flex-shrink: 0;
+    }
+    .sidebar.collapsed .logo span,
+    .sidebar.collapsed h3,
+    .sidebar.collapsed ul li span { display: none; }
+    .sidebar h3 {
+      margin: 10px 20px;
+      font-size: 14px;
+      text-transform: uppercase;
+      color: #555;
+    }
+    .sidebar ul { list-style: none; flex-grow: 1; }
+    .sidebar ul li {
+      padding: 12px 20px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 14px;
+      color: #333;
+      border-radius: 6px;
+      margin: 4px 8px;
+      transition: background 0.2s;
+      white-space: nowrap;
+    }
+    .sidebar ul li.active {
+      background: #a8e063;
+      color: #fff;
+      font-weight: bold;
+    }
+    .sidebar ul li:hover { background: #dcefd6; }
+    .sidebar ul li a {
+      text-decoration: none;
+      color: inherit;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      width: 100%;
+    }
+
+    /* Toggle button */
+    .toggle-btn {
+      position: absolute;
+      top: 15px;
+      right: -15px;
+      background: #2c3e50;
+      border-radius: 50%;
+      width: 30px; height: 30px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      border: 2px solid #fff;
+      color: #fff;
+      font-size: 18px;
+      transition: transform 0.3s;
+      z-index: 3;
+    }
+    .sidebar.collapsed .toggle-btn { transform: rotate(180deg); }
+
+    /* Content */
+    .content {
+      flex-grow: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: url("image/background.png") no-repeat center center;
+      background-size: cover;
+      position: relative;
+    }
+    .content::before {
+      content: "";
+      position: absolute;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: rgba(255,255,255,0.05);
+      backdrop-filter: blur(2px);
+      z-index: 1;
+    }
+    .logout-box {
+      background: rgba(255,255,255,0.9);
+      padding: 30px;
+      border-radius: 12px;
+      text-align: center;
+      max-width: 400px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+      position: relative;
+      z-index: 2;
+    }
+    .logout-box h1 {
+      font-size: 24px;
+      margin-bottom: 10px;
+      color: #2c3e50;
+    }
+    .logout-box p { margin-bottom: 20px; color: #555; }
+
+    .btn {
+      display: inline-block;
+      padding: 10px 20px;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: bold;
+      margin: 5px;
+    }
+    .btn.cancel {
+      background: #ccc;
+      color: #333;
+    }
+    .btn.logout {
+      background: #c0392b;
+      color: #fff;
+    }
+    .btn.logout:hover { background: #962d22; }
+  </style>
+</head>
+<body>
+  <!-- Sidebar -->
+  <div class="sidebar" id="sidebar">
+    <div class="toggle-btn" id="toggleBtn">➜</div>
+    <div class="logo">
+      <img src="image/logo.png" alt="logo">
+      <span>Senior Citizens<br><small>Online Document Submission</small></span>
+    </div>
+    <h3>Navigation</h3>
+    <ul>
+      <li><a href="admin_login.html">🏠 <span>Home</span></a></li>
+      <li><a href="all_submission.html">📄 <span>Submissions</span></a></li>
+      <li><a href="track_status.html">🔍 <span>Track Status</span></a></li>
+      <li><a href="settings.html">⚙️ <span>Settings</span></a></li>
+      <li class="active"><a href="logout.html">🚪 <span>Log Out</span></a></li>
+    </ul>
+  </div>
+
+  <!-- Content -->
+  <div class="content">
+    <div class="logout-box">
+      <h1>🚪 Log Out</h1>
+      <p>Are you sure you want to log out of your admin account?</p>
+      <button class="btn cancel" onclick="window.location.href='admin_login.html'">⬅ Cancel</button>
+      <button class="btn logout" onclick="window.location.href='index.html'">✔ Yes, Log Out</button>
+    </div>
+  </div>
+
+  <script>
+    const sidebar = document.getElementById("sidebar");
+    const toggleBtn = document.getElementById("toggleBtn");
+    toggleBtn.addEventListener("click", () => {
+      sidebar.classList.toggle("collapsed");
+    });
+  </script>
+</body>
+</html>
